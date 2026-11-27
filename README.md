@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Browser Games Platform
 
-## Getting Started
+A clean, dark-mode browser arcade MVP featuring two playable classics and a global leaderboard.
 
-First, run the development server:
+## Features
+- **Tic-Tac-Toe** — play against a simple random-move computer or a second player; tracks wins and draws.
+- **Pong Pro** — HTML5 Canvas paddle game with W/S and arrow-key controls; first to five points wins.
+- **Leaderboard** — global top 10 scores with graceful empty-database handling.
+- **Scores API** — validated GET and POST Route Handlers. Guest score submission is supported.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+> Authentication is intentionally not included in this MVP. The `User` model is ready for a future sign-in flow; current scores are saved as guests.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Stack
+Next.js App Router, TypeScript, Tailwind CSS, Prisma ORM, PostgreSQL, React, HTML5 Canvas.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Local setup
+1. Install Node.js 20.9+ and PostgreSQL.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Copy `.env.example` to `.env` and set your PostgreSQL connection string:
+   ```env
+   DATABASE_URL="postgresql://user:password@localhost:5432/arcade_db"
+   ```
+4. Create the database, generate Prisma Client and apply the schema:
+   ```bash
+   npx prisma generate
+   npx prisma migrate dev --name init
+   npx prisma db seed
+   ```
+5. Start the development server:
+   ```bash
+   npm run dev
+   ```
+6. Open http://localhost:3000.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment
+`.env` and `.env.local` are ignored by Git. Never commit database credentials. `.env.example` contains a placeholder only.
 
-## Learn More
+## API
+- `GET /api/scores` — top 10 scores; optional `?game=tic-tac-toe` filter.
+- `POST /api/scores` — JSON body: `{ "gameSlug": "pong-pro", "value": 4 }`.
 
-To learn more about Next.js, take a look at the following resources:
+## Scripts
+- `npm run dev` — development server
+- `npm run lint` — ESLint
+- `npm run build` — production build
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## License
+MIT. See [LICENSE](./LICENSE).
