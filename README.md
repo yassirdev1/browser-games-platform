@@ -16,6 +16,15 @@ Play quick browser games without downloads. The home page links to Tic-Tac-Toe a
 - **Scores API:** Validated GET and POST Route Handlers; guest score submission.
 - Authentication is not included in this MVP; scores are stored as guest submissions.
 
+### Tic-Tac-Toe
+![Tic-Tac-Toe gameplay](./docs/screenshots/tic-tac-toe.png)
+
+### Pong Pro
+![Pong Pro gameplay](./docs/screenshots/pong-pro.png)
+
+### Gameplay preview
+![Browser Arcade gameplay preview](./docs/screenshots/demo.gif)
+
 ## Tech Stack
 
 Next.js App Router, TypeScript, React, Tailwind CSS, Prisma ORM, PostgreSQL, HTML5 Canvas.
@@ -56,11 +65,6 @@ Next.js App Router, TypeScript, React, Tailwind CSS, Prisma ORM, PostgreSQL, HTM
 **[Play Browser Arcade](https://browser-games-platform.vercel.app)**
 
 The leaderboard and score API need a configured PostgreSQL `DATABASE_URL` and migrated database to persist scores.
-
-## Screenshots
-
-- Home: `docs/screenshots/home.png`
-- Tic-Tac-Toe and Pong Pro screenshots will be added from verified game captures.
 
 ## Environment and API
 
