@@ -53,7 +53,9 @@ Next.js App Router, TypeScript, React, Tailwind CSS, Prisma ORM, PostgreSQL, HTM
 
 ## Live Demo
 
-Deployment URL will be added after Vercel production deployment is verified.
+**[Play Browser Arcade](https://browser-games-platform.vercel.app)**
+
+The leaderboard and score API need a configured PostgreSQL `DATABASE_URL` and migrated database to persist scores.
 
 ## Screenshots
 
